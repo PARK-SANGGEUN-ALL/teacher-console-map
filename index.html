@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모두의 학과별 탐구 지도</title>
+<meta name="description" content="합격생이 실제로 파고든 탐구 주제를 학과별·대학별로 모으고, 탐구의 결을 유형으로 나눠 보여주는 상담 도구.">
+<meta name="theme-color" content="#1E1A35">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모두의 학과별 탐구 지도">
+<meta property="og:description" content="합격생 탐구 사례 365건 · 21개 대학. 학생의 탐구가 지금 어디에 서 있는지 짚어보세요.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모두의 학과별 탐구 지도">
+<meta name="twitter:description" content="모두의 학종 상담 시리즈 ③ · 합격생 탐구 사례를 학과별로 모았습니다.">
+<meta name="twitter:image" content="og.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --paper:#ECEAF3; --card:#FFF; --ink:#14202A; --mute:#5C6B7A; --line:#D6D2E2;
+  --l1:#A8423C; --l2:#B7822C; --l3:#2E7D6B; --l4:#1B4F72;
+  --l1b:#F6E6E4; --l2b:#F8EEDC; --l3b:#E2F0EB; --l4b:#E3ECF3;
+  --c-rub:#4B3D8F; --c-topic:#1F6E63; --c-case:#9A4A2F; --c-uni:#7A4462;
+  --ac:var(--c-rub); --acb:#E4E1F2;
+  --hd:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+header{background:#1E1A35;color:#fff;padding:calc(20px + var(--hd)) 0 0}
+.eyebrow{font-size:11px;letter-spacing:.15em;color:#A79FC4;font-weight:700}
+.series{display:inline-flex;align-items:center;gap:8px;background:var(--c-rub);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:20px;margin-bottom:11px}
+.series em{font-style:normal;opacity:.72;font-weight:700}
+.lede{font-size:13px;color:#A79FC4;margin:9px 0 15px;line-height:1.6;max-width:680px}
+.lede b{color:#EAE6F7;font-weight:700}
+.cr{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#C5BEDD}
+footer{color:#948CB2}footer b{color:#D9D3EA}
+nav button{color:#A79FC4}
+nav button .ts{display:none}
+@media (max-width:470px){nav button .tl{display:none}nav button .ts{display:inline}
+  nav button{padding:11px 10px;gap:5px;font-size:13.5px}nav .in{padding:0 10px}}
+h1{font-size:clamp(20px,5.2vw,29px);font-weight:800;letter-spacing:-.025em;margin:7px 0 5px;line-height:1.25}
+.cr{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#C6D5DF}
+.lede{font-size:13px;color:#9FB3C0;margin:9px 0 15px;line-height:1.6;max-width:640px}
+.lede b{color:#E2ECF2;font-weight:700}
+.strip{display:flex;gap:3px;height:36px}
+.cell{flex:1;background:#25343F;border-radius:3px 3px 0 0;display:flex;align-items:flex-end;
+  justify-content:center;padding-bottom:4px;font-size:9.5px;color:#7C8F9D;font-weight:700;
+  transition:background .18s,color .18s;cursor:pointer;border:0;font-family:inherit}
+.cell.v1{background:var(--l1);color:#fff}.cell.v2{background:var(--l2);color:#fff}
+.cell.v3{background:var(--l3);color:#fff}.cell.v4{background:var(--l4);color:#fff}
+.stripgap{flex:0 0 11px}
+
+nav{background:#1E1A35;position:sticky;top:0;z-index:40}
+nav .in{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1120px;margin:0 auto;padding:0 18px}
+nav .in::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:#8FA3B2;font:inherit;font-size:14px;font-weight:700;
+  padding:13px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;
+  display:flex;align-items:center;gap:7px}
+nav button i{width:9px;height:9px;border-radius:2px;background:currentColor;opacity:.5;flex:0 0 auto}
+nav button[data-t=rub]{--tc:var(--c-rub)}nav button[data-t=topic]{--tc:var(--c-topic)}
+nav button[data-t=case]{--tc:var(--c-case)}nav button[data-t=uni]{--tc:var(--c-uni)}
+nav button i{background:var(--tc);opacity:1}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--tc)}
+
+.panel{display:none;padding:22px 0 90px}.panel.on{display:block}
+body[data-tab=rub]{--ac:var(--c-rub);--acb:#E4E1F2}
+body[data-tab=topic]{--ac:var(--c-topic);--acb:#DDEDEA}
+body[data-tab=case]{--ac:var(--c-case);--acb:#EEE9F5}
+body[data-tab=uni]{--ac:var(--c-uni);--acb:#E4EDF3}
+
+.intro{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);
+  border-radius:8px;padding:13px 16px;font-size:13.2px;color:var(--mute);margin-bottom:16px;line-height:1.65}
+.intro b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.picker{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px 12px;margin-bottom:16px}
+.pickhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.pickhead b{font-size:13px;font-weight:800}
+.pickhead b span{font-weight:600;color:var(--mute);margin-left:7px}
+.pickhead input{margin-left:auto;font:inherit;font-size:13.5px;height:36px;width:190px;
+  border:1px solid var(--line);border-radius:8px;background:#F8FAFB;padding:0 12px;color:var(--ink)}
+.pickhead input:focus{outline:none;border-color:var(--ac);background:#fff;box-shadow:0 0 0 3px var(--acb)}
+.picker .chips{margin-bottom:0;gap:7px}
+.picker .chip{padding:6px 13px;display:inline-flex;align-items:baseline;gap:6px}
+.chip .yrs{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:#93A3AE;
+  font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true] .yrs{color:rgba(255,255,255,.75)}
+.chip.two .yrs{color:var(--ac)}
+.chip.two[aria-pressed=true] .yrs{color:rgba(255,255,255,.85)}
+.pickempty{font-size:13.5px;color:var(--mute);padding:10px 2px 4px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:0 18px 4px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:20px;
+  padding:7px 15px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.yr{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.yr button{font:inherit;font-size:13px;font-weight:700;border:0;background:none;color:var(--mute);
+  padding:8px 13px;cursor:pointer;border-left:1px solid var(--line)}
+.yr button:first-child{border-left:0}
+.yr button[aria-pressed=true]{background:var(--ac);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button.act{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:#fff;
+  color:var(--ink);border-radius:8px;padding:0 15px;height:40px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.14s}
+button.act:hover{border-color:var(--ac);color:var(--ac)}
+button.act.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.act.pri:hover{filter:brightness(1.12);color:#fff}
+button.act:disabled{opacity:.42;cursor:default;border-color:var(--line);color:var(--mute)}
+.hint{font-size:12.5px;color:var(--mute)}
+
+/* 상담 설정 카드 */
+.setup{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:15px 16px 14px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,32,42,.04)}
+.fields{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>span{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--mute)}
+.fld input,.fld select{font:inherit;font-size:14px;font-weight:500;width:100%;height:42px;
+  border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+  padding:0 12px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.fld input{cursor:text;font-weight:600}
+.fld input::placeholder{font-weight:400;color:#9AA8B4}
+.fld select{padding-right:34px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%235C6B7A' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.fld select:disabled{background-color:#F5F7F8;color:#9AA8B4;cursor:default}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acb)}
+.fld select.set{border-color:var(--ac);color:var(--ac);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  margin-top:15px;padding-top:14px;border-top:1px solid #EDF1F3}
+.acts .div{width:1px;height:22px;background:var(--line);margin:0 3px}
+.act.ghost{border-color:transparent;color:var(--mute);padding-left:11px;padding-right:11px}
+.act.ghost:hover{border-color:transparent;color:var(--l1);background:#FAEFEE}
+.acts .sp{flex:1}
+.msg{font-size:12.5px;font-weight:700;color:var(--ac);opacity:0;transition:opacity .2s}
+.msg.on{opacity:1}
+.note{font-size:12.8px;color:var(--mute);margin:16px 2px 0;line-height:1.65}
+.sect{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--ac);margin:20px 0 9px}
+
+.rows{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:12px 15px;border-top:1px solid #EDF1F3;
+  font-size:14.5px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;
+  font-family:inherit;text-align:left;cursor:pointer;color:inherit}
+.row:first-child{border-top:0}
+.row:hover{background:#F6F4FB}
+.row .u{font-weight:700;flex:0 0 auto;min-width:92px}
+.row .d{flex:1}
+.row .k,.row .y{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:3px;
+  padding:1px 6px;flex:0 0 auto;font-weight:700}
+.row .y{background:var(--acb);border-color:transparent;color:var(--ac)}
+.row .p{font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.pglist{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.pgbtn{font:inherit;font-size:12.5px;font-weight:700;color:var(--ac);background:var(--acb);
+  border:1px solid transparent;border-radius:5px;padding:3px 8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.pgbtn:hover{background:var(--ac);color:#fff}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);font-size:14px}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
+.th{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;
+  padding:0;font:inherit;text-align:left;display:block;transition:border-color .15s,transform .1s}
+.th:hover{border-color:var(--ac)}.th:active{transform:scale(.985)}
+.th img{width:100%;display:block;aspect-ratio:1/1.32;object-fit:cover;object-position:top;background:#E4E9ED}
+.th .cap{padding:7px 9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.th .pg{font-size:12px;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+.tag{font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:1px 5px;line-height:1.5}
+.tag.case{background:var(--acb);border-color:transparent;color:var(--ac);font-weight:700}
+.jump{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.jump .jl{font-size:12.5px;font-weight:800;white-space:nowrap}
+.jump .jp{display:flex;gap:5px;flex-wrap:wrap}
+.unibar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.unibar b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.unibar span{font-size:13px;color:var(--mute)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.chead{display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);
+  background:#F7F9FA;flex-wrap:wrap}
+.chead b{font-size:15.5px;font-weight:800}
+.chead>span{font-size:12px;color:var(--mute)}
+.avg{margin-left:auto;font-size:12px;font-weight:700;color:var(--ac)}
+.item{padding:15px 16px;border-top:1px solid #EDF1F3}
+.item:first-child{border-top:0}
+.q{display:flex;gap:9px;align-items:baseline;margin-bottom:7px;flex-wrap:wrap}
+.code{font-size:10.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:3px;padding:2px 5px;letter-spacing:.04em}
+.qname{font-weight:700;font-size:14.5px}
+.qtext{color:var(--mute);font-size:13px;margin-bottom:10px}
+.evb{margin-left:auto;font:inherit;font-size:11.5px;font-weight:700;color:var(--ac);
+  background:var(--acb);border:1px solid transparent;border-radius:5px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.evb:hover{background:var(--ac);color:#fff}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv label{border:1px solid var(--line);border-radius:6px;padding:9px 10px;cursor:pointer;
+  font-size:12.2px;line-height:1.45;color:var(--mute);background:#fff;transition:.14s}
+.lv input{position:absolute;opacity:0;pointer-events:none}
+.lv b{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;margin-bottom:3px}
+.lv label:nth-child(1) b{color:var(--l1)}.lv label:nth-child(2) b{color:var(--l2)}
+.lv label:nth-child(3) b{color:var(--l3)}.lv label:nth-child(4) b{color:var(--l4)}
+.lv label.sel{color:var(--ink);font-weight:500}
+.lv label:nth-child(1).sel{background:var(--l1b);border-color:var(--l1)}
+.lv label:nth-child(2).sel{background:var(--l2b);border-color:var(--l2)}
+.lv label:nth-child(3).sel{background:var(--l3b);border-color:var(--l3)}
+.lv label:nth-child(4).sel{background:var(--l4b);border-color:var(--l4)}
+.lv label:focus-within{outline:2px solid var(--ac);outline-offset:1px}
+.out{background:var(--ink);color:#DCE6EC;border-radius:8px;padding:17px 18px;margin-bottom:14px}
+.out h3{margin:0 0 10px;font-size:12px;letter-spacing:.1em;color:#8FA3B2;font-weight:800}
+.out p{margin:0 0 7px;font-size:14px;line-height:1.7}
+.out .lbl{color:#fff;font-weight:700}
+.out ul{margin:6px 0 0;padding-left:17px}.out li{margin-bottom:6px;font-size:13.6px}
+.out .pgbtn{background:#233240;color:#BBD3DC;margin:2px 3px 2px 0}
+.out .pgbtn:hover{background:#31465A;color:#fff}
+.bars{display:grid;gap:7px;margin:2px 0 14px}
+.bar{display:grid;grid-template-columns:74px 1fr 34px;gap:10px;align-items:center;font-size:12.5px}
+.bar .tr{display:block;height:9px;background:#2A3A46;border-radius:5px;overflow:hidden}
+.bar .fl{display:block;height:100%;border-radius:5px;transition:width .3s}
+.bar .vn{font-variant-numeric:tabular-nums;color:#9FB3C0;font-size:11.5px;text-align:right}
+.qa{margin:6px 0 0;padding-left:17px}
+.qa li{margin-bottom:8px;font-size:13.6px}
+.qa .who{color:#8FA3B2;font-size:11px;font-weight:800;letter-spacing:.04em;display:block;margin-bottom:1px}
+.warn{background:var(--l1);color:#fff;border-radius:6px;padding:11px 14px;font-size:13.5px;font-weight:600;margin-bottom:12px}
+
+.vw{position:fixed;inset:0;z-index:100;background:#12101F;display:none;flex-direction:column;padding-top:var(--hd)}
+.vw.on{display:flex}
+.vwbar{display:flex;align-items:center;gap:9px;padding:10px 14px;color:#fff;flex:0 0 auto}
+.vwbar b{font-size:15px;font-weight:800}
+.vwbar .pgn{font-size:12.5px;color:#9FB3C0;font-variant-numeric:tabular-nums}
+.vwbar .sp{flex:1}
+.vwbtn{background:rgba(255,255,255,.12);border:0;color:#fff;font:inherit;font-size:14px;font-weight:700;
+  border-radius:7px;width:42px;height:42px;cursor:pointer;flex:0 0 auto}
+.vwbtn:disabled{opacity:.3;cursor:default}
+.vwbtn:hover:not(:disabled){background:rgba(255,255,255,.24)}
+.vwbtn.wide{width:auto;padding:0 14px}
+.vwstage{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;
+  padding:0 10px 14px;-webkit-overflow-scrolling:touch}
+.vwstage img{max-width:100%;width:auto;border-radius:4px;background:#fff;display:block;cursor:zoom-in}
+.vwstage img.zoom{max-width:none;width:1500px;cursor:zoom-out}
+.vwfail{color:#C6D5DF;text-align:center;padding:50px 24px;font-size:14.5px;line-height:1.8;max-width:460px}
+.vwtags{display:flex;gap:5px;flex-wrap:wrap;padding:0 14px 10px}
+.vwtags .tag{color:#9FB3C0;border-color:#3B4C58;background:transparent}
+.vwtags .tag.case{border-color:#4E6E88;color:#A9C8DF}
+
+footer{background:#1E1A35;color:#7C8F9D;font-size:12.5px;padding:22px 0 calc(24px + env(safe-area-inset-bottom,0px));line-height:1.7}
+footer b{color:#C6D5DF}
+
+@media (max-width:760px){
+  .lv{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:1fr 1fr}
+  .fld:first-child{grid-column:1 / -1}
+  .acts .sp{flex:1 0 100%;height:0}
+  .acts .div{display:none}
+  .setup{padding:13px 13px 12px}
+  button.act{font-size:13px;padding:0 13px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(114px,1fr));gap:9px}
+  .row{flex-wrap:wrap;gap:7px 9px;padding:12px 14px}
+  .pickhead input{margin-left:0;width:100%}
+  .picker{padding:13px 12px 11px}
+  .row .d{flex:1 0 100%;order:5}
+  .strip{height:13px}.cell{font-size:0;padding:0}
+  nav button{padding:12px 13px;font-size:13.5px}
+  .vwstage{padding:0 5px 12px}
+}
+@media (min-width:1100px){ .grid{grid-template-columns:repeat(auto-fill,minmax(162px,1fr))} }
+@media print{
+  header,nav,.tools,.chips,.vw,footer,.intro{display:none!important}
+  body{background:#fff}.card,.rows{break-inside:avoid}
+  .panel{display:none!important}.panel#rub{display:block!important}
+  .out{background:#fff;color:#000;border:1px solid #000}
+  .out h3,.out .lbl{color:#000}.bar .tr{background:#DDD}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.hd2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.hd2 b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.hd2 span{font-size:13px;color:var(--mute)}
+.mix{display:flex;height:30px;border-radius:7px;overflow:hidden;margin:12px 0 6px}
+.mix span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;
+  color:#fff;white-space:nowrap;min-width:0;overflow:hidden}
+.t0{background:#4B3D8F}.t1{background:#1F6E63}.t2{background:#9A4A2F}.t3{background:#7A4462}.t4{background:#5A6B7A}
+.mixlg{font-size:12px;color:var(--mute);margin-bottom:14px;line-height:1.6}
+.mixlg b{color:var(--ink)}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:13px}
+.tcard .ch{padding:13px 16px;border-bottom:1px solid var(--line);background:#F8F6FC;
+  display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.tcard .ch b{font-size:15px;font-weight:800}
+.tcard .ch span{font-size:12px;color:var(--mute)}
+.trow{display:flex;align-items:baseline;gap:9px;padding:11px 16px;border-top:1px solid #F3F1F8;
+  width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;
+  text-align:left;cursor:pointer;color:inherit}
+.trow:first-child{border-top:0}.trow:hover{background:#F6F4FB}
+.trow .tt{flex:1;font-size:14.2px;line-height:1.5}
+.badge{font-size:10px;font-weight:800;color:#fff;border-radius:3px;padding:2px 6px;white-space:nowrap;flex:0 0 auto}
+.sj{font-size:10.5px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:1px 5px;white-space:nowrap;flex:0 0 auto}
+.trow .un{font-size:11.5px;font-weight:700;color:var(--ac);white-space:nowrap;flex:0 0 auto}
+.trow .p{font-weight:800;color:var(--ac);font-size:12.5px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.cc{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.cc h5{margin:0;padding:10px 13px;font-size:13px;font-weight:800;border-bottom:1px solid var(--line);background:#F8F6FC}
+.cc h5 em{font-style:normal;font-weight:600;color:var(--mute);font-size:11.5px;margin-left:5px}
+.cc.me h5{background:var(--acb);color:var(--ac)}
+.cc .mini{display:flex;height:6px}
+.cc ul{margin:0;padding:4px 0;list-style:none}
+.cc li{padding:8px 13px;font-size:12.8px;line-height:1.5;border-top:1px solid #F5F3FA;cursor:pointer}
+.cc li:first-child{border-top:0}.cc li:hover{background:#F6F4FB}
+.tip{background:#FBF7E8;border:1px solid #E6DCC0;border-radius:9px;padding:11px 14px;
+  font-size:12.6px;color:#6B5B31;line-height:1.7;margin:14px 0}
+.tip b{color:#4A3D1C}
+@media (max-width:760px){.trow{flex-wrap:wrap;gap:6px 8px}.trow .tt{flex:1 0 100%}}
+</style></head>
+<body data-tab="rub">
+<header><div class="wrap">
+  <div class="series">모두의 학종 상담 시리즈 <em>③</em></div>
+  <div class="eyebrow">가이드북 3개년 · 21개 대학 · 합격생 탐구 사례 365건</div>
+  <h1>모두의 학과별 탐구 지도</h1>
+  <div class="cr">Copyright@All Teachers</div>
+  <p class="lede">합격생이 실제로 파고든 탐구 주제를 <b>학과별·대학별</b>로 모았습니다.
+    주제마다 <b>어떤 결의 탐구인지</b> 표시되어, 학생의 탐구가 지금 어디에 서 있는지 짚어줄 수 있습니다.</p>
+</div></header>
+<nav><div class="in">
+  <button aria-selected="true" data-t="rub"><i></i><span class="tl">학과별 탐구 지도</span><span class="ts">학과별</span></button>
+  <button aria-selected="false" data-t="topic"><i></i><span class="tl">대학별 탐구 지도</span><span class="ts">대학별</span></button>
+</div></nav>
+<div class="wrap">
+
+<section class="panel on" id="rub">
+  <div class="intro">계열을 고르고 학과를 선택하세요. 그 학과 합격생의 탐구 주제와 <b>탐구의 결</b>이 나오고,
+    아래에 <b>같은 계열 다른 학과</b>가 나란히 놓입니다. 결이 어떻게 갈리는지 견주어 보세요.</div>
+  <div class="setup">
+    <div class="fields">
+      <label class="fld"><span>주제 · 학과 검색</span><input id="q" placeholder="예: 환경, 알고리즘, 경영" autocomplete="off"></label>
+      <label class="fld"><span>계열</span><select id="kyeSel"></select></label>
+      <label class="fld"><span>학과</span><select id="deptSel"></select></label>
+    </div>
+    <div class="acts"><span class="msg on" id="qcount"></span><span class="sp"></span>
+      <button class="act ghost" id="qreset">초기화</button></div>
+  </div>
+  <div id="deptview"></div>
+</section>
+
+<section class="panel" id="topic">
+  <div class="intro">지망 대학이 정해진 학생에게 씁니다. 그 대학 가이드북이 실은 탐구 사례를 모두 모아
+    <b>어떤 결의 탐구를 예시로 삼는지</b> 보여줍니다. 학과별로도 나뉘어 나옵니다.</div>
+  <div class="chips" id="unichips"></div>
+  <div id="uniview"></div>
+</section>
+
+</div>
+<footer><div class="wrap">
+  <b>모두의 학과별 탐구 지도</b> · 모두의 학종 상담 시리즈 ③ · Copyright@All Teachers<br>
+  수록 자료의 저작권은 각 대학에 있습니다. 교내 진학 상담 목적으로만 이용하세요.
+</div></footer>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="지면 보기">
+  <div class="vwbar"><b id="vwuni"></b><span class="pgn" id="vwpg"></span><span class="sp"></span>
+    <button class="vwbtn" id="vwprev" aria-label="이전">‹</button>
+    <button class="vwbtn" id="vwnext" aria-label="다음">›</button>
+    <button class="vwbtn wide" id="vwclose">닫기</button></div>
+  <div class="vwtags" id="vwtags"></div><div class="vwstage" id="vwstage"></div>
+</div>
+<script>
+const DATA = {"rows": [{"uni": "강원대", "year": "2027", "page": 2, "topic": "실제 소규모 기업 경영 기법과 대기업 경영 기법 비교", "dept": "회계학과", "kye": "사회", "subj": "독서", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "강원대", "year": "2027", "page": 3, "topic": "디지털 시대 시민 저널리즘의 현황과 언론 생태계에 미치는영향", "dept": "미디어커뮤니케이션학과", "kye": "사회", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "강원대", "year": "2027", "page": 4, "topic": "영미 문학에서 성경 내용이 많이 나오는 이유는 무엇인가?", "dept": "영어영문학과", "kye": "인문", "subj": "문학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "강원대", "year": "2027", "page": 4, "topic": "The Bible: A Short Introduction", "dept": "영어영문학과", "kye": "인문", "subj": "문학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "강원대", "year": "2027", "page": 8, "topic": "대식세포의 산화환원 반응과 활성산소", "dept": "분자생명과학과", "kye": "자연", "subj": "문학", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "강원대", "year": "2027", "page": 9, "topic": "겨울철길고양이 보호 프로젝트", "dept": "수의학과", "kye": "의약", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "강원대", "year": "2027", "page": 9, "topic": "보온성및 안정성이 뛰어난 소재를 골라 쉼터", "dept": "수의학과", "kye": "의약", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "경기대", "year": "2027", "page": 2, "topic": "역사 인물 분석 활동에서는 이육사의 생애와 그와 관련된 역사적 사건들", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경기대", "year": "2027", "page": 2, "topic": "원에서 별의 진화 경로에 따른 중력 수축 현상", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경기대", "year": "2027", "page": 2, "topic": "미세먼지 프로젝트", "dept": null, "kye": null, "subj": "정보", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경기대", "year": "2027", "page": 3, "topic": "같은 작품이 원작 소설과 요약 영상에서 어떻게 다르게 나타나는지", "dept": null, "kye": null, "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경기대", "year": "2027", "page": 3, "topic": "하노이 탑 문제를 풀면서 원반의 개수가 증가함에 따른 최소 이동 횟수", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경기대", "year": "2027", "page": 3, "topic": "반작용 메커니즘과 힘의 평형 조건", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경기대", "year": "2027", "page": 6, "topic": "심박출량 측정에 활용되는 적분 원리", "dept": null, "kye": null, "subj": "미적분", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경기대", "year": "2027", "page": 7, "topic": "세포 골격을 활용한 암 치료", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "경기대", "year": "2027", "page": 7, "topic": "항암 물질 운반체 등 다양한 임상 활용법의 장단점", "dept": null, "kye": null, "subj": "생명과학", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경기대", "year": "2027", "page": 7, "topic": "생태계 교란과 기후위기가 감염병 발생률 및 보건환경에 야기하는 상관관계", "dept": null, "kye": null, "subj": "보건", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경기대", "year": "2027", "page": 7, "topic": "화학 정원 실험", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경기대", "year": "2027", "page": 8, "topic": "비타민C 적정 실험 후 항산화 작용의 원리와 오남용에 따른 부작용", "dept": "생명과학과", "kye": "자연", "subj": "보건", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "실생활에 사용된 예를 알아보고 심전도와 삼각함수의 관계", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "가역 반응에서도 동적 평형이 성립하지 않을 수 있지 않을까?", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "소셜미디어 사용이 세로토닌에 미치는 영향", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "소셜미디어에서 타인과", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "선택적 세로토닌 재흡수 억제제", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "의사 파업과 의대 증원", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "의료 불균형 문제", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "지적 취향 공유 프로젝트", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2027", "page": 4, "topic": "이전 탐구를 바탕으로 약물에 의한 섬망", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2027", "page": 7, "topic": "손실 회피 성향이 클수록 비이성적 소비가 늘어날 것이다", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2027", "page": 8, "topic": "통합사회 시간에 배운 공급과 수요 그래프를 바탕으로 인플레이션과 소비의 관계", "dept": null, "kye": null, "subj": "통합사회", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 8, "topic": "에서 경제 멘토로서 유형별 문제 접근 지침서", "dept": null, "kye": null, "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경희대", "year": "2027", "page": 8, "topic": "지속가능 경영의 개념과 필요성", "dept": null, "kye": null, "subj": "경제", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2027", "page": 11, "topic": "기존 농작물재해보험과 농업재해복구비 지원 제도의 한계", "dept": "스마트팜과학과", "kye": "자연", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "경희대", "year": "2027", "page": 11, "topic": "화학 실험 동아리에서 천연 비료와 화학 비료가 대파 생장에 미치는 영향", "dept": "스마트팜과학과", "kye": "자연", "subj": "화학", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "경희대", "year": "2027", "page": 12, "topic": "착생식물에서 수분 저장 기능", "dept": null, "kye": null, "subj": "생명과학", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 12, "topic": "모양 발현에 관여하는 유전자들의 기능", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2027", "page": 12, "topic": "이후 자포니카와 인디카 벼 교배를 통한 잡종강세가 수량 형질에 미치는 영향", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2027", "page": 12, "topic": "반복된 자가교배로 재조합 근교계통과 특수 근교계통의 표현형", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 14, "topic": "패션, 문화를 말하다", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경희대", "year": "2027", "page": 14, "topic": "불온한 것들의 미학(이해완", "dept": null, "kye": null, "subj": "미술", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2027", "page": 16, "topic": "어깨동무의 형상과 장미의 형태를 극도로 단순화시킨 작품", "dept": null, "kye": null, "subj": "미술", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2027", "page": 16, "topic": "인조인간의 인물 특성", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2027", "page": 16, "topic": "읽고 오리엔탈리즘이 서양 복식사에 미친 영향", "dept": null, "kye": null, "subj": "세계사", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2027", "page": 16, "topic": "동서양 문화의 조화를 발전시킨 알렉산드로스 제국", "dept": null, "kye": null, "subj": "세계사", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2027", "page": 16, "topic": "효소 조건에따른 린넨 바이오워싱 최적화", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "단국대", "year": "2027", "page": 3, "topic": "인공지능(AI)과 학술정보를 활용한 전공 탐구", "dept": "간호학과", "kye": "의약", "subj": "정보", "grade": "3", "type": "비교·조사", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 12, "topic": "이를 해결하기 위한 방안으로 계절간축열조 시스템", "dept": "건설환경공학과", "kye": "공학", "subj": "정보", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 12, "topic": "특징과 함께 해당 시스템이 환경 개선과 도시 생활의 질 향상에 미치는 영향", "dept": "건설환경공학과", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 14, "topic": "입력의 크기 n이 커질수록 차수가 최대인 항의 영향이절대적임", "dept": "컴퓨터·AI학부", "kye": "공학", "subj": null, "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 15, "topic": "뉴스 빅테이터를 활용해 일본 무역 1년 치 통계자료", "dept": "일본학과", "kye": "인문", "subj": "경제", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 15, "topic": "버스의 효율적인 배차간격 탐구", "dept": "일본학과", "kye": "인문", "subj": "수학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 15, "topic": "논문을 찾아보며 관련된 요소와 설정 방법", "dept": "일본학과", "kye": "인문", "subj": "수학", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 15, "topic": "독감에 걸려 전면에 나서지 못했을 때에도 포스터", "dept": "일본학과", "kye": "인문", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 15, "topic": "노인과바다(어니스트 헤밍웨이", "dept": "일본학과", "kye": "인문", "subj": "문학", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 18, "topic": "뉴턴의 냉각 법칙을 이용한 자연 환기와 기계 환기의 냉각 효과 모델링", "dept": "에너지신소재공학과", "kye": "공학", "subj": null, "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 19, "topic": "공익광고가 우리 사회에 미치는 영향", "dept": "광고홍보학과", "kye": "사회", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 24, "topic": "영어 에세이 쓰기 활동에서 싱가포르의 유명한 관광지", "dept": "정치외교학전공", "kye": "사회", "subj": "영어", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 24, "topic": "20 vs 80의 사회(리처드 리브스", "dept": "정치외교학전공", "kye": "사회", "subj": "독서", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 24, "topic": "소크라테스의 대화법을 중심으로 현대 교육에서 학습자와 교사의 역할", "dept": "교육학과", "kye": "사회", "subj": "윤리와사상", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "동국대", "year": "2027", "page": 25, "topic": "영어 지문을 읽고 디지털 헬스케어와 개인 건강 관리의 혁신에 대한 통계 자료", "dept": "생명과학과", "kye": "자연", "subj": "영어", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 25, "topic": "고령화 사회에서 기술이 개인 건강관리에 기여할 수 있는 가능성", "dept": "생명과학과", "kye": "자연", "subj": "영어", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 25, "topic": "미적분의 역사(칼 보이어", "dept": "생명과학과", "kye": "자연", "subj": "독서", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 25, "topic": "뉴턴과 라이프니츠의 업적", "dept": "생명과학과", "kye": "자연", "subj": "수학", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "동국대", "year": "2027", "page": 27, "topic": "체험학습 후 우리나라 문화재와 문화를 외국인에게 알릴 수 있는 영상", "dept": "미디어커뮤니케이션학전공", "kye": "사회", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "명지대", "year": "2027", "page": 1, "topic": "영학부 전공특강에서 디지털 시대 마케팅의 변화", "dept": "경영정보학과", "kye": "공학", "subj": "독서", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "명지대", "year": "2027", "page": 1, "topic": "비즈니스 모델 개발자", "dept": "경영정보학과", "kye": "공학", "subj": "정보", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "명지대", "year": "2027", "page": 1, "topic": "생성형 AI기반 경영 전략 수립", "dept": "경영정보학과", "kye": "공학", "subj": "정보", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "명지대", "year": "2027", "page": 1, "topic": "지속가능한 미래, 혁신적인 모빌리티의 새로운 기준", "dept": "경영정보학과", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "명지대", "year": "2027", "page": 2, "topic": "자율 탐구 활동에서 삼각함수로 설명되는 경제 및 경영 현상들", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "명지대", "year": "2027", "page": 2, "topic": "텍스트 프로그래밍 언어를 활용해 매출 관리 프로그램", "dept": null, "kye": null, "subj": "정보", "grade": null, "type": "실험·제작", "src": null}, {"uni": "명지대", "year": "2027", "page": 2, "topic": "청소년의 주식투자", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "명지대", "year": "2027", "page": 3, "topic": "집열판소재로 금속과 비금속의 열전도율과 안정성", "dept": "융합에너지학전공", "kye": "공학", "subj": "기하", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "명지대", "year": "2027", "page": 3, "topic": "\u0007에너지 하베스팅기술 탐구", "dept": "융합에너지학전공", "kye": "공학", "subj": "물리학", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "명지대", "year": "2027", "page": 3, "topic": "소모임에서 플라스틱을 주제로 한 발표 자료", "dept": "융합에너지학전공", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "명지대", "year": "2027", "page": 3, "topic": "전기차 확대와 전력 수요 문제", "dept": "융합에너지학전공", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "명지대", "year": "2027", "page": 4, "topic": "에너지 그래프에서의 미분 활용", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "명지대", "year": "2027", "page": 4, "topic": "결합의 극성과 무극성을 나타내는 쌍극자 모멘트를 벡터의 합으로 표현하는 방법", "dept": null, "kye": null, "subj": "기하", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "명지대", "year": "2027", "page": 4, "topic": "풍력발전기의 발전량 예측에 사용되는 급수 탐구", "dept": null, "kye": null, "subj": "미적분", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "부산대", "year": "2027", "page": 2, "topic": "민주주의 국가의 난민 정책 제시", "dept": "사회학과", "kye": "사회", "subj": "영어", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "부산대", "year": "2027", "page": 4, "topic": "이후 각 색소의 전개율", "dept": "분자생물학과", "kye": "자연", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "부산대", "year": "2027", "page": 4, "topic": "손상 및 수선 과정", "dept": "분자생물학과", "kye": "자연", "subj": "독서", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "부산대", "year": "2027", "page": 4, "topic": "복제 과정에서발생할 수 있는 오류와 손상된 DNA의 수선 과정", "dept": "분자생물학과", "kye": "자연", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "부산대", "year": "2027", "page": 4, "topic": "상동 말단 연결과 비상동 말단 연결", "dept": "분자생물학과", "kye": "자연", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "부산대", "year": "2027", "page": 5, "topic": "해금의 넓은음역과 표현 범위", "dept": "사회학과", "kye": "사회", "subj": "국어", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "서울시립대", "year": "2027", "page": 2, "topic": "인체 반응이 달라질 수 있다는 점", "dept": "생명과학과", "kye": "자연", "subj": "영어", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "서울시립대", "year": "2027", "page": 3, "topic": "인공지능과 인간의 수학적 상상력", "dept": "인공지능학과", "kye": "기타", "subj": "수학", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "세종대", "year": "2027", "page": 1, "topic": "현대시 분석 보고서 및 발표", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "세종대", "year": "2027", "page": 2, "topic": "베스트셀러 한국 소설과 사회", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "세종대", "year": "2027", "page": 2, "topic": "여성들의 목소리가 점점 많아지고 있음을바탕으로 페미니즘에 대한 자신의 생각", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "세종대", "year": "2027", "page": 2, "topic": "대사를 기본으로 하는 시나리오작성법", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "숭실대", "year": "2027", "page": 1, "topic": "소재를 활용해 정교한 제품", "dept": "신소재공학과", "kye": "공학", "subj": "통합과학", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 1, "topic": "학습한 이론과 실험을 유기적으로 연결해서 소재의 기능", "dept": "신소재공학과", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 2, "topic": "선행연구를 바탕으로 한 고등학교 시설과 장애인의 이동권", "dept": "사회복지학부", "kye": "사회", "subj": null, "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 2, "topic": "형평성과 불평등 해소", "dept": "사회복지학부", "kye": "사회", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 3, "topic": "엔트로피 증가의 법칙을 기반으로 시간의 화살 개념", "dept": "물리학과", "kye": "자연", "subj": "수학", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 3, "topic": "복소수의 시각화", "dept": "물리학과", "kye": "자연", "subj": "수학", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 7, "topic": "OTT의 추천알고리즘인 협업 필터링", "dept": "글로벌미디어학부", "kye": "사회", "subj": "수학Ⅰ", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 7, "topic": "급식알레르기 판독기", "dept": "글로벌미디어학부", "kye": "사회", "subj": "미적분", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 8, "topic": "중심으로조선 전기 소설의 특징과 몽자류 서사 구조", "dept": "국어국문학과", "kye": "인문", "subj": "문학", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 9, "topic": "감성 분석을 연계한 통합분석 모델", "dept": "벤처중소기업학과", "kye": "사회", "subj": "정보", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 9, "topic": "투자 중개 플랫폼", "dept": "벤처중소기업학과", "kye": "사회", "subj": "문학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "숭실대", "year": "2027", "page": 9, "topic": "스타트업 기업에 대한 개인 투자자의 투자방법으로 크라우드 펀딩 방식", "dept": "벤처중소기업학과", "kye": "사회", "subj": "통합사회", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "연세대", "year": "2027", "page": 2, "topic": "상업 광고의심층 분석을 바탕으로 상업 광고에 나타나는 문제점", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "인하대", "year": "2027", "page": 3, "topic": "미국의 관세 정책 변화가 세계 경제와 한국 경제에 미칠 파급 효과 분석", "dept": "경제학과", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 3, "topic": "디지털 전환이 금융시장에 미치는 영향", "dept": "경제학과", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "인하대", "year": "2027", "page": 4, "topic": "협동 학습을 기반으로 경제", "dept": "경제학과", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "인하대", "year": "2027", "page": 4, "topic": "모의 주식 활동에서 여행 수요에 따른 소비자 욕구", "dept": "경제학과", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "인하대", "year": "2027", "page": 5, "topic": "당뇨병 정보를 체계적으로 정리해 인포그래픽", "dept": "생명과학과", "kye": "자연", "subj": "정보", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 5, "topic": "생활습관병 예방을 위한 당뇨병과 식이 섬유", "dept": "생명과학과", "kye": "자연", "subj": "미적분", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 5, "topic": "517nm 파장에서 흡광도", "dept": "생명과학과", "kye": "자연", "subj": "생명과학", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "인하대", "year": "2027", "page": 6, "topic": "OO OOO OOO(OOO", "dept": "사회복지학과", "kye": "사회", "subj": "사회문화", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 6, "topic": "조건부확률을 이용한 비대면 진료 서비스 재이용률 분석", "dept": "사회복지학과", "kye": "사회", "subj": "사회문화", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 6, "topic": "비대면 진료 이용자의서비스 만족 여부에 따라 재이용 확률이 어떻게 달라지는지", "dept": "사회복지학과", "kye": "사회", "subj": "사회문화", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 7, "topic": "연산에서 유사도 측정의 오류 가능성에 의문이 생겨 이미지와 필터의유사도 측정", "dept": "공간정보공학과", "kye": "공학", "subj": "기하", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "인하대", "year": "2027", "page": 7, "topic": "실내 화재 시 대피경로 안내 시스템 구현 및 최적 알고리즘 분석", "dept": "공간정보공학과", "kye": "공학", "subj": "정보", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "인하대", "year": "2027", "page": 7, "topic": "아두이노를 활용한 급식실 좌석 확인 시스템", "dept": "공간정보공학과", "kye": "공학", "subj": "물리학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "인하대", "year": "2027", "page": 8, "topic": "칭찬 샤워 프로젝트", "dept": "신소재공학과", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2027", "page": 11, "topic": "물질과 전자기장을 학습한 후 관심 있던 하드디스크의 과학적 원리와 여러 특징", "dept": "인공지능공학과", "kye": "공학", "subj": "물리학", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "중앙대", "year": "2027", "page": 2, "topic": "이어지는탐구에서는 구성주의 교육학을 중심으로 IB 교육과정과의 연계성", "dept": "교육학과", "kye": "사회", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 3, "topic": "진로 관련 주제 발표", "dept": "교육학과", "kye": "사회", "subj": "문학", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 7, "topic": "벡터 회전 모델로해석한 코흐 곡선 생성 원리", "dept": "산업보안학과", "kye": "공학", "subj": "기하", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 7, "topic": "회전 변환 매개변수를 조정해 다양한 패턴 변형", "dept": "산업보안학과", "kye": "공학", "subj": "기하", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 8, "topic": "과거 동아리 활동 중 CCTV 설치율과 범죄율 간 상관관계", "dept": "산업보안학과", "kye": "공학", "subj": null, "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 8, "topic": "감시 자본주의 시대(쇼샤나 주보프", "dept": "산업보안학과", "kye": "공학", "subj": null, "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 10, "topic": "노즐 지름에 따른 연소효율", "dept": "기계공학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "중앙대", "year": "2027", "page": 10, "topic": "노즐 구조가추진력에 미치는 영향이 제한적이라는 질식 유동 개념을 적용해 결과", "dept": "기계공학부", "kye": "공학", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "중앙대", "year": "2027", "page": 12, "topic": "유체와 물체 사이의 접촉각", "dept": "기계공학부", "kye": "공학", "subj": "화학", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 14, "topic": "단진자 운동의 특성", "dept": "전자전기공학부", "kye": "공학", "subj": "물리학", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "중앙대", "year": "2027", "page": 14, "topic": "뉴턴의 제2법칙을 바탕으로 단진자의 운동 특성", "dept": "전자전기공학부", "kye": "공학", "subj": "물리학", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "중앙대", "year": "2027", "page": 16, "topic": "삼각비를 이용한 wall following의 원리와 C언어 코드의 구현", "dept": "전자전기공학부", "kye": "공학", "subj": "수학Ⅰ", "grade": "1", "type": "실험·제작", "src": "추정"}, {"uni": "중앙대", "year": "2027", "page": 16, "topic": "2비트 가산기 구조", "dept": "전자전기공학부", "kye": "공학", "subj": "물리학", "grade": "2", "type": "실험·제작", "src": "추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 2, "topic": "광속 불변 원리의 의미", "dept": null, "kye": null, "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "한국기술교육대", "year": "2027", "page": 4, "topic": "이후 활성화 함수의 특성과 장단점", "dept": "메카트로닉스공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 6, "topic": "김환기 등 한국 근현대 작가의 작품", "dept": "디자인공학과", "kye": "예체능", "subj": "수학Ⅰ", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 6, "topic": "표현 방식과 조형적 특징을 응용해 일러스트 홍보물", "dept": "디자인공학과", "kye": "예체능", "subj": "미술", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 6, "topic": "학교를 배경으로 하는 게임 기획과 굿즈 제작", "dept": "디자인공학과", "kye": "예체능", "subj": "미술", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 6, "topic": "영상 매체및 도서", "dept": "디자인공학과", "kye": "예체능", "subj": "미술", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 10, "topic": "실질적인 적용 가능성", "dept": "신소재공학과", "kye": "공학", "subj": "화학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 10, "topic": "하중 분산 개념", "dept": "신소재공학과", "kye": "공학", "subj": "물리학", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 10, "topic": "리튬이온전지의 음극 변화와 작동 원리", "dept": "신소재공학과", "kye": "공학", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 10, "topic": "전자 흐름에 미치는 영향", "dept": "신소재공학과", "kye": "공학", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 12, "topic": "나일론과 레이온의 합성 및 신축성 비교", "dept": "에너지신소재화학공학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 12, "topic": "요리 분야에서 적용되는 화학 지식", "dept": "에너지신소재화학공학부", "kye": "공학", "subj": "화학", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 14, "topic": "전자레인지 내부에 금속 용기를 넣었을 때 발생하는 방전 현상", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": "수학", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 14, "topic": "같은 금속이어도 위치나 형태에 따라 다른 결과가 나올까?", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 14, "topic": "기술에 어떻게 적용되는지에 흥미를느끼고 자기공명 기반 무선 전력 전송 기술", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 14, "topic": "무선 전기의 원리와 응용", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 16, "topic": "무선 충전의 원리", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 18, "topic": "데이터를 활용한 통계분석 및 시각화 기법", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": null, "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 20, "topic": "자이로스코프 센서의 원리", "dept": "컴퓨터공학부", "kye": "공학", "subj": "정보", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 22, "topic": "이때 과속 단속 카메라는 차량의 순간 속도와 평균 속도", "dept": "컴퓨터공학부", "kye": "공학", "subj": "미적분", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 24, "topic": "파급력을 배우며 과장 광고로 인해 발생하는 소비자 피해와 신뢰성 저하의 문제", "dept": "경영학부", "kye": "사회", "subj": "사회문화", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 24, "topic": "해결책으로 제품 정보를 사실적이고 구체적으로 공개하는 캠페인을 기획하는 방안", "dept": "경영학부", "kye": "사회", "subj": "정보", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 24, "topic": "수익 증대와 효율성 향상을 위한 정부 지원의 영향", "dept": "경영학부", "kye": "사회", "subj": "정보", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2027", "page": 26, "topic": "밀접한 이해관계 및 의사결정유연성 등 장단점", "dept": "경영학과", "kye": "사회", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "한국기술교육대", "year": "2027", "page": 28, "topic": "ESG 경영의 중요성과 그린워싱 문제", "dept": "고용서비스정책학과", "kye": "기타", "subj": "확률과통계", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 1, "topic": "노인을 위한 나라는없다?", "dept": "융합학부", "kye": "기타", "subj": "체육", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 1, "topic": "정해진 미래 시장의기회(조영태", "dept": "융합학부", "kye": "기타", "subj": "독서", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 1, "topic": "중국 청년들의대학 진학률과 취업률 사이의 상관관계", "dept": "융합학부", "kye": "기타", "subj": "기하", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 2, "topic": "월별로 재배하기좋은 식물의 종류", "dept": "기후변화융합학부", "kye": "기타", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 2, "topic": "텃밭에는 허브와 토마토 등을함께 심으며 생장이 환경 조건에 따라 달라지는이유", "dept": "기후변화융합학부", "kye": "기타", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 2, "topic": "오늘부터 나는 기후시민입니다(김해동", "dept": "기후변화융합학부", "kye": "기타", "subj": "독서", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 2, "topic": "고등학생 탄소중립 실천 프로젝트", "dept": "기후변화융합학부", "kye": "기타", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 3, "topic": "영상 콘텐츠 등을 중심으로 뉴스기사와 논문", "dept": "디지털콘텐츠학부", "kye": "기타", "subj": "음악", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 3, "topic": "웹툰 등 다양한 분야로 확장되고 있음", "dept": "디지털콘텐츠학부", "kye": "기타", "subj": "음악", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 3, "topic": "1990년대부터 2020년대까지 예능 프로그램의변화", "dept": "디지털콘텐츠학부", "kye": "기타", "subj": null, "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 3, "topic": "온라인 커뮤니티 속 지역혐오표현 확산과 구조 및 청소년 수용 양상", "dept": "디지털콘텐츠학부", "kye": "기타", "subj": null, "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 3, "topic": "반복적으로노출될 때 수용자의 인식과 편견 형성에 미치는영향을 중심으로 설문", "dept": "디지털콘텐츠학부", "kye": "기타", "subj": null, "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 4, "topic": "우리 지역 리플릿 제작프로젝트", "dept": "국제무역학과", "kye": "사회", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 4, "topic": "초고령 사회의시니어 관광", "dept": "국제무역학과", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 4, "topic": "또한 문화재 반환 관련 국제협약과 비가입국의 대응", "dept": "특수외국어학과", "kye": "인문", "subj": "영어", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 5, "topic": "자율주행차량 실험을 통한미래탐사 기술 연구", "dept": "자유전공학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "한국외국어대", "year": "2027", "page": 6, "topic": "세계 문제 알리기 프로젝트에서 인도와 파키스탄의 카슈미르 분쟁", "dept": "태국학과", "kye": "기타", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 7, "topic": "일회용기와 예능프로그램", "dept": null, "kye": null, "subj": "국어", "grade": null, "type": "실험·제작", "src": null}, {"uni": "한국외국어대", "year": "2027", "page": 7, "topic": "문제의 주어진 조건", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "한국외국어대", "year": "2027", "page": 7, "topic": "학습에서 현실주의관점을 바탕으로 국가 간의 권력 투쟁과 군사적 대립의 원인", "dept": null, "kye": null, "subj": "영어", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "한국외국어대", "year": "2027", "page": 8, "topic": "뇌와 언어의 상호작용", "dept": "언어인지과학과", "kye": "자연", "subj": "영어", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "한국외국어대", "year": "2027", "page": 8, "topic": "실시간 번역서비스 AI", "dept": "언어인지과학과", "kye": "자연", "subj": "정보", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "한국외국어대", "year": "2027", "page": 8, "topic": "동물 이미지 구분 AI 모델", "dept": "언어인지과학과", "kye": "자연", "subj": "정보", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "한국외국어대", "year": "2027", "page": 8, "topic": "김홍도와신윤복의 풍속화", "dept": "언어인지과학과", "kye": "자연", "subj": "정보", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "한국외국어대", "year": "2027", "page": 9, "topic": "생명 진화의 생물학적 원리", "dept": "바이오메디컬공학부", "kye": "공학", "subj": "생명과학", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 9, "topic": "모든 생명은 동등하게 소중하다", "dept": "바이오메디컬공학부", "kye": "공학", "subj": "경제", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "한국외국어대", "year": "2027", "page": 9, "topic": "바이오 산업의 경제적 영향", "dept": "바이오메디컬공학부", "kye": "공학", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "한국외국어대", "year": "2027", "page": 9, "topic": "PCR 기기속도 개선 필요성", "dept": "바이오메디컬공학부", "kye": "공학", "subj": "문학", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 1, "topic": "평균값 정리와 구간단속", "dept": "자율전공학부", "kye": "공학", "subj": "수학", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 2, "topic": "서버와 상용로그", "dept": "진로역량컴퓨터학부", "kye": "공학", "subj": "물리학", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 2, "topic": "웹사이트 접속자 수에 따른 서버의안정도를 수치화하는데 상용 로그의 활용성", "dept": "진로역량컴퓨터학부", "kye": "공학", "subj": "수학", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 2, "topic": "컴퓨터 프로그래밍의 예술(도널드 커누스", "dept": "진로역량컴퓨터학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 3, "topic": "판매량, 광고, 수요", "dept": "광고홍보학과", "kye": "사회", "subj": "영어", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한양대(에리카)", "year": "2027", "page": 4, "topic": "진로 주제 탐구 활동", "dept": "광고홍보학과", "kye": "사회", "subj": "정보", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 4, "topic": "소비자 심리와 여러 가지 마케팅 기법", "dept": "광고홍보학과", "kye": "사회", "subj": "심리학", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "한양대(에리카)", "year": "2027", "page": 4, "topic": "무의식과의 소통", "dept": "광고홍보학과", "kye": "사회", "subj": "사회문화", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "장치제어 방식 PID의 원리", "dept": null, "kye": null, "subj": "수학Ⅱ", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "각도에 따른 포물선 운동 분석", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "파이썬을 이용해 로켓 속도를 계산할 수 있는 계산기", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "초퍼제어, 저항제어, 전압제어에 따른 회생제동의 특성", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "전기차 첨단기술 교과서", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "노이즈캔슬링 기술", "dept": null, "kye": null, "subj": "수학Ⅰ", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "능동 소음 제어를 이용한 실내 타이어공명음의 저감(백지선 외 4명", "dept": null, "kye": null, "subj": "수학Ⅰ", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2026", "page": 16, "topic": "목표를 갖고 수많은 실패에도 포기하지 않고 문제점", "dept": null, "kye": null, "subj": "기하", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2026", "page": 19, "topic": "이와 관련한 호텔산업 기술기반셀프서비스를 중심으로 국제정세", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경희대", "year": "2026", "page": 19, "topic": "이탈리아 문화재 반환", "dept": null, "kye": null, "subj": "영어", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2026", "page": 19, "topic": "지식 재산법의 필요성과 역할", "dept": null, "kye": null, "subj": "영어", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경희대", "year": "2026", "page": 19, "topic": "자살(에밀 뒤르켐", "dept": null, "kye": null, "subj": "경제", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2026", "page": 19, "topic": "실패 축하 프로그램", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2026", "page": 22, "topic": "나는 어디에서왔을까?", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2026", "page": 22, "topic": "대한민국 헌법 제1조의 민주공화국 개념", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "경희대", "year": "2026", "page": 24, "topic": "클러스터링 기법을 이용해 박테리아의 플라스틱 분해 속도", "dept": "화학공학과", "kye": "공학", "subj": "화학", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "경희대", "year": "2026", "page": 25, "topic": "카이랄 합성 분자 구조", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 25, "topic": "요가 초보자들을 위한 자세 검증 프로그램", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 25, "topic": "천연재료를 활용한 조선 시대 화장품", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2026", "page": 25, "topic": "자연현상의 화학적 원리에 대한 깊이 있는 이해와 성어", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2026", "page": 27, "topic": "수학여행에서 친구들과 학급 브이로그", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2026", "page": 28, "topic": "남의 고통을 자신의 고통으로 느끼는 사람의 비이기성", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "동국대", "year": "2026", "page": 27, "topic": "인도 시장을 공략한 창업 아이템 만들기 프로젝트 활동에서 인도 시장의 특성", "dept": null, "kye": null, "subj": "체육", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "동국대", "year": "2026", "page": 48, "topic": "역사의 역사(유시민", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "동국대", "year": "2026", "page": 48, "topic": "향후 역사 연구에서 객관성과 균형 잡힌 시각의 중요성", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "동국대", "year": "2026", "page": 48, "topic": "청소년을 위한 한국 근현대사(박윤선", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "동국대", "year": "2026", "page": 48, "topic": "이러한 내용을 바탕으로 민주화운동의 의미를 담은 포스터", "dept": null, "kye": null, "subj": "문학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "동국대", "year": "2026", "page": 48, "topic": "황케이와: 역사의 진실을 찾아서(조지황", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "동국대", "year": "2026", "page": 50, "topic": "탁구공 발사대 제작", "dept": "물리학과", "kye": "자연", "subj": "물리학", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "동국대", "year": "2026", "page": 54, "topic": "생명과학, 화학 관련 진로 탐구", "dept": null, "kye": null, "subj": "생명과학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "동국대", "year": "2026", "page": 55, "topic": "2세대 항히스타민제와 글리벡", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "동국대", "year": "2026", "page": 55, "topic": "STEAM 연계 실험 캠프", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "동국대", "year": "2026", "page": 60, "topic": "식품을 담는 플라스틱 용기에 관심을 갖고 비스페놀A", "dept": "식품생명공학과", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "동국대", "year": "2026", "page": 60, "topic": "이후 BPA를 대체할 물질", "dept": "식품생명공학과", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "동국대", "year": "2026", "page": 60, "topic": "경상도 방언이 계승한 소실된 중세 국어 표현과 지역 언어 교육 방향", "dept": "문화유산학과", "kye": "인문", "subj": "국어", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "명지대", "year": "2026", "page": 29, "topic": "지역사회 교통체증, 버스부족 문제", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "명지대", "year": "2026", "page": 29, "topic": "민영화에 대한 행정통제적 접근", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "명지대", "year": "2026", "page": 33, "topic": "이진 탐색 트리와 히프트리", "dept": null, "kye": null, "subj": "경제", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "명지대", "year": "2026", "page": 33, "topic": "상고심에서 원심판결을파기한 판례 조사 및 분석", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "명지대", "year": "2026", "page": 35, "topic": "사회문제 조사 활동 시간에 가짜 뉴스 문제", "dept": "자율전공학부", "kye": "공학", "subj": "정보", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "명지대", "year": "2026", "page": 37, "topic": "미적분을 이용한 식품공학의 생화학적 반응 속도 분석", "dept": "자율전공학부", "kye": "공학", "subj": "미적분", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "서울여대", "year": "2026", "page": 15, "topic": "인류를 위한 기술의 미래는?", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "서울여대", "year": "2026", "page": 16, "topic": "소비의 과정에서 식품이 변질되는 조건", "dept": null, "kye": null, "subj": "생명과학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "서울여대", "year": "2026", "page": 17, "topic": "면역력 증진과 연관이 있는 프로바이오틱스와 포스트바이오틱스", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "비교·조사", "src": null}, {"uni": "서울여대", "year": "2026", "page": 17, "topic": "또한 차세대 기능성 소재로서 포스트바이오틱스가 높은 효율을 얻기 위한 방법", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "서울여대", "year": "2026", "page": 23, "topic": "자신도 새 학기 서영이와 같은 경험을 해 본 적이 있는가?", "dept": "심리·인지과학학부", "kye": "자연", "subj": "심리학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "서울여대", "year": "2026", "page": 24, "topic": "진로 이슈 탐구활동에서 저출산 이슈", "dept": "심리학과", "kye": "사회", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "서울여대", "year": "2026", "page": 24, "topic": "영상을 찾아보고 평균 이하 효과를 소득계층에 적용해 정치적 참여의 적극성", "dept": "심리·인지과학학부", "kye": "자연", "subj": null, "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "서울여대", "year": "2026", "page": 28, "topic": "실험 원리와 실험 과정이 담긴 프레젠테이션 자료", "dept": "인문학과", "kye": "인문", "subj": "문학", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "서울여대", "year": "2026", "page": 28, "topic": "마인크래프트를 통한 프로그래밍 및 소재 합성 실험", "dept": "인문학과", "kye": "인문", "subj": "화학", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "서울여대", "year": "2026", "page": 29, "topic": "학교 자율적 교육활동기후 위기가 지구 온난화 때문이며 원인을 여러 통계 자료", "dept": null, "kye": null, "subj": null, "grade": "3", "type": "데이터 분석", "src": null}, {"uni": "서울여대", "year": "2026", "page": 30, "topic": "메틸오렌지 합성", "dept": "고급화학과", "kye": "자연", "subj": "화학", "grade": "1", "type": "실험·제작", "src": "지면추정"}, {"uni": "서울여대", "year": "2026", "page": 30, "topic": "2002년까지의 주요 내분비계 장애 추정 물질 유통량 자료", "dept": "고급화학과", "kye": "자연", "subj": "정보", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "서울여대", "year": "2026", "page": 33, "topic": "CMS와매개 변수의 공통점과 차이점", "dept": "지능정보보호학부", "kye": "공학", "subj": "정보", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "서울여대", "year": "2026", "page": 33, "topic": "보안과 관련된 블록체인의 프라이버시문제", "dept": "지능정보보호학부", "kye": "공학", "subj": "정보", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "서울여대", "year": "2026", "page": 35, "topic": "진로탐색활동에서는 RSA암호화", "dept": "지능정보보호학부", "kye": "공학", "subj": "수학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "성신여대", "year": "2026", "page": 53, "topic": "마약으로 인한 심리 상태 변화에 초점을 두고 그 원인", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "성신여대", "year": "2026", "page": 54, "topic": "콘텐츠 불법유통 사이트의 실태 및 해결 방안", "dept": null, "kye": null, "subj": null, "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "성신여대", "year": "2026", "page": 56, "topic": "의료 마이데이터를 활용한헬스케어의 사회적 과제와 개선 방향", "dept": null, "kye": null, "subj": "보건", "grade": "3", "type": "사회현상 탐구", "src": null}, {"uni": "성신여대", "year": "2026", "page": 58, "topic": "항생제 치료가 신생아의 장내 미생물 환경에어떤 영향을 끼칠 수 있는지", "dept": null, "kye": null, "subj": "영어", "grade": null, "type": "비교·조사", "src": null}, {"uni": "숭실대", "year": "2026", "page": 22, "topic": "벡터의 합성과 분해 및 알짜힘", "dept": "컴퓨터학부", "kye": "공학", "subj": "물리학", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "숭실대", "year": "2026", "page": 23, "topic": "세계화의 진행, 글로벌 가치 사슬", "dept": "글로벌통상학과", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "숭실대", "year": "2026", "page": 23, "topic": "다국적기업의 수출 성공 핵심요인 분석 및 해외시장 확보", "dept": "글로벌통상학과", "kye": "사회", "subj": "영어", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "숭실대", "year": "2026", "page": 23, "topic": "혁신적 기술 도입", "dept": "글로벌통상학과", "kye": "사회", "subj": "경제", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "숭실대", "year": "2026", "page": 24, "topic": "ray이미지 분석을 통한 폐렴 진단 알고리즘", "dept": "의생명시스템학부", "kye": "의약", "subj": null, "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "숭실대", "year": "2026", "page": 24, "topic": "의료 로봇 공학과 미적분의 사용", "dept": "의생명시스템학부", "kye": "의약", "subj": "미적분", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "숭실대", "year": "2026", "page": 24, "topic": "첨단과학과 질병치료", "dept": "의생명시스템학부", "kye": "의약", "subj": "미적분", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "숭실대", "year": "2026", "page": 24, "topic": "나노입자를 이용한 약물 전달 시스템의 종류와 한계점", "dept": "첨단과학과", "kye": "자연", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "숭실대", "year": "2026", "page": 24, "topic": "역사적 탐구력을증진시키는 다양한 방법의 역사수업 모델 분석", "dept": "의생명시스템학부", "kye": "의약", "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "인천대", "year": "2026", "page": 21, "topic": "단진자 운동의 주기와 중력가속도 측정", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "인천대", "year": "2026", "page": 21, "topic": "과학실험 탐구활동에서 열역학 과정", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "실험·제작", "src": null}, {"uni": "인하대", "year": "2026", "page": 12, "topic": "○○○○ 어디까지 허용해야 할까", "dept": "인공지능공학과", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "인하대", "year": "2026", "page": 13, "topic": "읽고 하이퍼인플레이션에 관심을가져 베네수엘라의 생활 모습", "dept": "경영학부", "kye": "사회", "subj": "경제", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "인하대", "year": "2026", "page": 13, "topic": "경제 시간에 하이퍼인플레이션", "dept": "경영학부", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "인하대", "year": "2026", "page": 14, "topic": "우리가 맹신하는 친환경에너지의 이면", "dept": "소비자학과", "kye": "자연", "subj": "통합과학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2026", "page": 14, "topic": "천연가스에너지의 장단점", "dept": "소비자학과", "kye": "자연", "subj": "통합과학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2026", "page": 14, "topic": "이후 레이저 핵융합", "dept": "에너지자원공학과", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "인하대", "year": "2026", "page": 14, "topic": "공연 영상의 발달과 소비자의 변화", "dept": "에너지자원공학과", "kye": "공학", "subj": null, "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "인하대", "year": "2026", "page": 14, "topic": "슬기로운 방학 생활, 학생들이 겪을 수 있는 사회문제들", "dept": "에너지자원공학과", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "인하대", "year": "2026", "page": 17, "topic": "6세대 이동통신과 만물 지능 인터넷", "dept": "전기전자공학부", "kye": "공학", "subj": "수학Ⅰ", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "인하대", "year": "2026", "page": 17, "topic": "우주레이저 광통신", "dept": "전기전자공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "인하대", "year": "2026", "page": 17, "topic": "인공지능이란 무엇인가", "dept": "전기전자공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "인하대", "year": "2026", "page": 20, "topic": "유전자의 변이가 세대를 거듭할수록 엔트로피는 어떤방향으로 흘러가는지", "dept": "이차전지융합학과", "kye": "공학", "subj": "독서", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "인하대", "year": "2026", "page": 21, "topic": "사람도 광합성을 할 수 있을까?", "dept": "첨단바이오의약학과", "kye": "의약", "subj": "통합과학", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "인하대", "year": "2026", "page": 26, "topic": "적분과 에너지 저장 시스템의 관계", "dept": "신설학과", "kye": "기타", "subj": "미적분", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "한양대(에리카)", "year": "2026", "page": 23, "topic": "친구들이 풀어내는데 꽤나 시간이 걸릴 정도로 난이도 있는 문항", "dept": "자율전공학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한양대(에리카)", "year": "2026", "page": 25, "topic": "사람 눈의 빛 번짐과 카메라의 빛 번짐은 어떻게 다를까?", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "한양대(에리카)", "year": "2026", "page": 25, "topic": "탁도 센서의 구조", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "한양대(에리카)", "year": "2026", "page": 26, "topic": "개념에 대해 학습하면서 공유 경제가 소유의 형태보다더 인기를 가지게 된 이유", "dept": "경제학부", "kye": "사회", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "지면추정"}, {"uni": "강원대", "year": "2025", "page": 32, "topic": "신동엽 시에나타난 동학사상과 역사의식 연구", "dept": "인문학부", "kye": "인문", "subj": "국어", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "강원대", "year": "2025", "page": 33, "topic": "마케팅 전략과 그 예", "dept": "회계학부", "kye": "사회", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "강원대", "year": "2025", "page": 33, "topic": "모의 기업 제작 활동에서 청년들에게 큰 문제 중 하나인 주거난", "dept": "회계학부", "kye": "사회", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "강원대", "year": "2025", "page": 34, "topic": "강점코칭으로 삶을 디자인하라", "dept": null, "kye": null, "subj": "독서", "grade": null, "type": "실험·제작", "src": null}, {"uni": "강원대", "year": "2025", "page": 35, "topic": "개인별 프로젝트 활동에서 캐릭터 퀴즈 프로그램", "dept": "대학학과", "kye": "기타", "subj": null, "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "강원대", "year": "2025", "page": 39, "topic": "역설적 표현에 담긴 의미", "dept": null, "kye": null, "subj": null, "grade": null, "type": "데이터 분석", "src": null}, {"uni": "강원대", "year": "2025", "page": 39, "topic": "자신이 화자와 같은 절망적상황에 처했을 때 어떤 인식과 태도를 가져야 할 지", "dept": null, "kye": null, "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "강원대", "year": "2025", "page": 39, "topic": "주제발표시간에 교사가 갖추어야할 덕목", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "강원대", "year": "2025", "page": 40, "topic": "해결하기 활동에서 움직이면서 장애물을 피하는 게임", "dept": "컴퓨터공학과", "kye": "공학", "subj": "국어", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "건국대", "year": "2025", "page": 28, "topic": "통합사회 사회 현상에 대한 관심이 많고 관련 내용", "dept": null, "kye": null, "subj": "통합사회", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "건국대", "year": "2025", "page": 28, "topic": "학교를 홍보하는영상", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "건국대", "year": "2025", "page": 28, "topic": "행동특성 및 종합의견", "dept": null, "kye": null, "subj": null, "grade": null, "type": "비교·조사", "src": null}, {"uni": "건국대", "year": "2025", "page": 30, "topic": "블루투스 로봇 제어 프로그램", "dept": "컴퓨터공학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "단국대", "year": "2025", "page": 14, "topic": "신경과학적 해석을 해보고 다양한 과학과 의료분야의 관계", "dept": "생명과학전공", "kye": "자연", "subj": "독서", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "단국대", "year": "2025", "page": 18, "topic": "심리극 심리치료의 대중화 가능성에 대한 궁금증", "dept": "소프트웨어학과", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "단국대", "year": "2025", "page": 22, "topic": "등학교 2학년 학생들의 스마트폰 사용 양상", "dept": null, "kye": null, "subj": "생명과학", "grade": "2", "type": "비교·조사", "src": null}, {"uni": "동국대", "year": "2025", "page": 24, "topic": "면서 중국어와 달리 현재에는 사라진 우리나라 성조에 대해 깊은 관심을 가져", "dept": null, "kye": null, "subj": "국어", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "동국대", "year": "2025", "page": 50, "topic": "인공지능시대의 인간성 탐구", "dept": "사회학전공", "kye": "사회", "subj": null, "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "동국대", "year": "2025", "page": 50, "topic": "리더와 구성원의 행위에 따른집단양상 변화", "dept": "사회학전공", "kye": "사회", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "동국대", "year": "2025", "page": 51, "topic": "연구개발 확대 등을 설명하는 카드 뉴스", "dept": "국제통상학과", "kye": "사회", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "동국대", "year": "2025", "page": 52, "topic": "해시함수와 공개키", "dept": "소프트웨어융합학부", "kye": "공학", "subj": "수학", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "동국대", "year": "2025", "page": 52, "topic": "교통 상황 등 15가지 이상의 데이터", "dept": "경영정보학과", "kye": "공학", "subj": "정보", "grade": null, "type": "데이터 분석", "src": "추정"}, {"uni": "동국대", "year": "2025", "page": 62, "topic": "화학이란 무엇인가(피터 앳킨스", "dept": "의생명공학과", "kye": "의약", "subj": "화학", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "동국대", "year": "2025", "page": 63, "topic": "한글 맞춤법의 원리", "dept": "바이오환경과학과", "kye": "자연", "subj": "국어", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "동국대", "year": "2025", "page": 63, "topic": "동서양의 중력개념의 차이", "dept": "바이오환경과학과", "kye": "자연", "subj": "국어", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "동국대", "year": "2025", "page": 65, "topic": "예측한 값이 실제로 부합하는 것에 큰 만족감과 성취감을보이는 등 스스로 과학", "dept": "전자전기공학부", "kye": "공학", "subj": "수학", "grade": null, "type": "데이터 분석", "src": "사례"}, {"uni": "성신여대", "year": "2025", "page": 25, "topic": "개인정보 암호화 기술에 대한 경험을 바탕으로 개인정보 기술", "dept": null, "kye": null, "subj": "정보", "grade": null, "type": "비교·조사", "src": null}, {"uni": "성신여대", "year": "2025", "page": 27, "topic": "지역 탐구 보고서", "dept": null, "kye": null, "subj": "한국지리", "grade": null, "type": "비교·조사", "src": null}, {"uni": "세종대", "year": "2025", "page": 17, "topic": "국제 이슈에 관한 책을 읽고 평소 관심있던 금융", "dept": null, "kye": null, "subj": null, "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "세종대", "year": "2025", "page": 17, "topic": "교과융합 주제탐구", "dept": null, "kye": null, "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": null}, {"uni": "세종대", "year": "2025", "page": 31, "topic": "고등학교 교육과정과 관련 성취 기준", "dept": "창의소프트학부", "kye": "공학", "subj": "경제", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 13, "topic": "한국의 자유무역협정(FTA)과 세계 무역 현황", "dept": "자연계열학과", "kye": "자연", "subj": "경제", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 13, "topic": "미국과 중국의 무역 갈등", "dept": "자연계열학과", "kye": "자연", "subj": "경제", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 14, "topic": "역사에 대한 강의를 듣고 호주 문화에 대한 흥미가 생겨 시드니가 형성된 과정", "dept": "반도체시스템공학과", "kye": "공학", "subj": "문학", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 21, "topic": "또한 청소년노동인권", "dept": "행정학과", "kye": "사회", "subj": "정보", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "인하대", "year": "2025", "page": 21, "topic": "세계의 절반은 굶주리는가?(쟝 지글러", "dept": "행정학과", "kye": "사회", "subj": "독서", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "인하대", "year": "2025", "page": 26, "topic": "정책에서 사용된 공공빅데이터", "dept": "행정학과", "kye": "사회", "subj": "확률과통계", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "인하대", "year": "2025", "page": 29, "topic": "교과 시간에 선택적 자가포식에 대해 학습한 후 화학 교과와 융합해 AUTAC", "dept": "생명공학과", "kye": "공학", "subj": "화학", "grade": "2", "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 29, "topic": "조류 독감 바이러스치료제 개발", "dept": "생명공학과", "kye": "공학", "subj": "생명과학", "grade": "3", "type": "비교·조사", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 29, "topic": "X선 결정학과단백질 관찰", "dept": "생명공학과", "kye": "공학", "subj": "물리학", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "인하대", "year": "2025", "page": 31, "topic": "아두이노를 활용한 드론 제작", "dept": "반도체시스템공학과", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "인하대", "year": "2025", "page": 31, "topic": "반도체 넥스트 시나리오(권순용", "dept": "반도체시스템공학과", "kye": "공학", "subj": "독서", "grade": null, "type": "데이터 분석", "src": "지면추정"}, {"uni": "한국공학대", "year": "2025", "page": 9, "topic": "에서 인공지능이 가져올 미래 직업", "dept": null, "kye": null, "subj": "경제", "grade": null, "type": "비교·조사", "src": null}, {"uni": "한양대(에리카)", "year": "2025", "page": 9, "topic": "추억의 피하기 게임", "dept": "컴퓨터학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한양대(에리카)", "year": "2025", "page": 9, "topic": "해커톤 행사에서 친구와 팀을 이루어 무박 2일로 3D 게임", "dept": "컴퓨터학부", "kye": "공학", "subj": null, "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "한양대(에리카)", "year": "2025", "page": 11, "topic": "평면에서부터 한층 한층 쌓아 올린 쓰리디 프린터의 미적분의 원리", "dept": null, "kye": null, "subj": "미적분", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "한양대(에리카)", "year": "2025", "page": 11, "topic": "블록체인 자산 운용", "dept": null, "kye": null, "subj": "미적분", "grade": null, "type": "실험·제작", "src": null}, {"uni": "한양대(에리카)", "year": "2025", "page": 11, "topic": "인공지능과 미래사회해외취업 통계정보", "dept": null, "kye": null, "subj": "정보", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "한양대(에리카)", "year": "2025", "page": 11, "topic": "이때 연도별로 각 항목", "dept": null, "kye": null, "subj": "정보", "grade": null, "type": "실험·제작", "src": null}, {"uni": "한양대(에리카)", "year": "2025", "page": 11, "topic": "능의 다양한 의사결정", "dept": null, "kye": null, "subj": "기하", "grade": null, "type": "비교·조사", "src": null}, {"uni": "한양대(에리카)", "year": "2025", "page": 11, "topic": "효용이론을 행동트리에 적용한 결과", "dept": null, "kye": null, "subj": "기하", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2025", "page": 18, "topic": "염기 중화적정 실험", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2025", "page": 18, "topic": "자석과 스핀트로닉스", "dept": null, "kye": null, "subj": "화학", "grade": null, "type": "비교·조사", "src": null}, {"uni": "경희대", "year": "2025", "page": 18, "topic": "방사성 원소의 붕괴율과 반감기", "dept": null, "kye": null, "subj": "정보", "grade": null, "type": "문헌·이론 고찰", "src": null}, {"uni": "경희대", "year": "2025", "page": 18, "topic": "이는 연대 측정 분야에 활용되고 있음", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2025", "page": 18, "topic": "청소년, 카페인 잘 알고 있니?", "dept": null, "kye": null, "subj": "확률과통계", "grade": null, "type": "데이터 분석", "src": null}, {"uni": "경희대", "year": "2025", "page": 22, "topic": "JW메리어트 호텔 서울의 총지배인", "dept": "경영학과", "kye": "사회", "subj": "중국어", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "경희대", "year": "2025", "page": 23, "topic": "세계 유명 음료", "dept": "우주과학과", "kye": "자연", "subj": "독서", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "경희대", "year": "2025", "page": 23, "topic": "참여형 프로젝트 수업에서 세계 전통 건축물 형태의 호텔", "dept": "우주과학과", "kye": "자연", "subj": "영어", "grade": null, "type": "문헌·이론 고찰", "src": "지면추정"}, {"uni": "경희대", "year": "2025", "page": 23, "topic": "창업 계획서 발표하기", "dept": "우주과학과", "kye": "자연", "subj": "영어", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "경희대", "year": "2025", "page": 23, "topic": "첨단 자동화 시스템", "dept": "우주과학과", "kye": "자연", "subj": "경제", "grade": null, "type": "비교·조사", "src": "지면추정"}, {"uni": "경희대", "year": "2025", "page": 24, "topic": "블랙홀의 패러다임을 바꾼 호킹 복사와 현대 물리학의 숙제인 블랙홀 정보 역설", "dept": "자연계열", "kye": "자연", "subj": "물리학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "경희대", "year": "2025", "page": 24, "topic": "시간의 역사(스티븐 호킹", "dept": "자연계열", "kye": "자연", "subj": "물리학", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "경희대", "year": "2025", "page": 25, "topic": "개념과 허블 상수", "dept": "천문학과", "kye": "자연", "subj": "지구과학", "grade": null, "type": "사회현상 탐구", "src": "사례"}, {"uni": "경희대", "year": "2025", "page": 25, "topic": "축퇴압의 원리 이해", "dept": "천문학과", "kye": "자연", "subj": "지구과학", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}, {"uni": "경희대", "year": "2025", "page": 25, "topic": "너머에 존재하는 것들", "dept": "천문학과", "kye": "자연", "subj": "지구과학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "경희대", "year": "2025", "page": 26, "topic": "팀별로 공부시간 양", "dept": null, "kye": null, "subj": null, "grade": null, "type": "실험·제작", "src": null}, {"uni": "경희대", "year": "2025", "page": 35, "topic": "탄소화합물의 종류인 알코올", "dept": "기계공학과", "kye": "공학", "subj": "생명과학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "경희대", "year": "2025", "page": 35, "topic": "체내의 산염기의 문제", "dept": "기계공학과", "kye": "공학", "subj": "화학", "grade": null, "type": "사회현상 탐구", "src": "추정"}, {"uni": "경희대", "year": "2025", "page": 35, "topic": "중추신경계의 뇌와 척수", "dept": "기계공학과", "kye": "공학", "subj": "생명과학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "경희대", "year": "2025", "page": 35, "topic": "두번째로 근수축을 주제로 PPT", "dept": "기계공학과", "kye": "공학", "subj": "생명과학", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "경희대", "year": "2025", "page": 35, "topic": "세포막에서의 물질의 이동을 주제로 PPT", "dept": "기계공학과", "kye": "공학", "subj": "생명과학", "grade": null, "type": "실험·제작", "src": "지면추정"}, {"uni": "한국기술교육대", "year": "2025", "page": 15, "topic": "항공기 무게중심과 안정성", "dept": "기계공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한국기술교육대", "year": "2025", "page": 19, "topic": "진로 재능 기부", "dept": "전기·전자·통신공학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한국기술교육대", "year": "2025", "page": 21, "topic": "인간과 AI의 컴퓨팅 사고 비교", "dept": null, "kye": null, "subj": "수학", "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한국기술교육대", "year": "2025", "page": 21, "topic": "미적분과 컴퓨터 프로그래밍과의 관계성", "dept": null, "kye": null, "subj": "미적분", "grade": null, "type": "실험·제작", "src": "사례"}, {"uni": "한국기술교육대", "year": "2025", "page": 23, "topic": "과정에서 3D 디자인 프로그램으로 물", "dept": "디자인·건축공학부", "kye": "예체능", "subj": null, "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "한국기술교육대", "year": "2025", "page": 23, "topic": "안료의 몇 가지 분자 구조식", "dept": "디자인·건축공학부", "kye": "예체능", "subj": "화학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "한국기술교육대", "year": "2025", "page": 25, "topic": "건축에서의 기하란", "dept": "디자인·건축공학부", "kye": "예체능", "subj": "기하", "grade": null, "type": "문헌·이론 고찰", "src": "추정"}, {"uni": "한국기술교육대", "year": "2025", "page": 25, "topic": "과정에서 건축 설계에서 좁은 첨탑", "dept": "디자인·건축공학부", "kye": "예체능", "subj": "기하", "grade": null, "type": "실험·제작", "src": "추정"}, {"uni": "한국기술교육대", "year": "2025", "page": 27, "topic": "GPS 단말기와 반도체의 관계", "dept": "에너지신소재화학공학부", "kye": "공학", "subj": "화학", "grade": null, "type": "비교·조사", "src": "추정"}, {"uni": "한국기술교육대", "year": "2025", "page": 31, "topic": "관료제와 탈관료제의 장단점", "dept": "산업경영학부", "kye": "공학", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한국기술교육대", "year": "2025", "page": 33, "topic": "대한 주제로 스스로 자료", "dept": "고용서비스정책학과", "kye": "기타", "subj": null, "grade": null, "type": "비교·조사", "src": "사례"}, {"uni": "한국기술교육대", "year": "2025", "page": 33, "topic": "범죄 등 여러 비행을 일삼고 있는 한국 현실을 다룬 기사", "dept": "고용서비스정책학과", "kye": "기타", "subj": "경제", "grade": null, "type": "문헌·이론 고찰", "src": "사례"}], "slug": {"인하대": {"2026": {"slug": "u25"}, "2027": {"slug": "u25"}, "2025": {"slug": "u25"}}, "성신여대": {"2026": {"slug": "u19"}, "2025": {"slug": "u19"}}, "한국기술교육대": {"2025": {"slug": "u28"}, "2027": {"slug": "u28"}}, "숭실대": {"2027": {"slug": "u21"}, "2026": {"slug": "u21"}}, "한국외국어대": {"2027": {"slug": "u29"}}, "동국대": {"2027": {"slug": "u11"}, "2026": {"slug": "u11"}, "2025": {"slug": "u11"}}, "서울여대": {"2026": {"slug": "u18"}}, "강원대": {"2025": {"slug": "u02"}, "2027": {"slug": "u02"}}, "경기대": {"2027": {"slug": "u04"}}, "단국대": {"2025": {"slug": "u09"}, "2027": {"slug": "u09"}}, "경희대": {"2025": {"slug": "u06"}, "2026": {"slug": "u06"}, "2027": {"slug": "u06"}}, "중앙대": {"2027": {"slug": "u27"}}, "세종대": {"2027": {"slug": "u20"}, "2025": {"slug": "u20"}}, "한양대(에리카)": {"2026": {"slug": "u31"}, "2027": {"slug": "u31"}, "2025": {"slug": "u31"}}, "명지대": {"2027": {"slug": "u13"}, "2026": {"slug": "u13"}}, "서울시립대": {"2027": {"slug": "u17"}}, "인천대": {"2026": {"slug": "u24"}}, "부산대": {"2027": {"slug": "u14"}}, "연세대": {"2027": {"slug": "u22"}}, "건국대": {"2025": {"slug": "u03"}}, "한국공학대": {"2025": {"slug": "u37"}}}, "kyeOrder": ["공학", "사회", "자연", "기타", "인문", "의약", "예체능"], "uniOrder": ["경희대", "동국대", "인하대", "한국기술교육대", "한국외국어대", "숭실대", "명지대", "한양대(에리카)", "강원대", "서울여대", "중앙대", "경기대", "세종대", "부산대", "성신여대", "단국대", "건국대", "서울시립대", "인천대", "연세대", "한국공학대"], "typeOrder": ["실험·제작", "데이터 분석", "사회현상 탐구", "문헌·이론 고찰", "비교·조사"]};
+const ROWS=DATA.rows||[], SL=DATA.slug||{}, TORD=DATA.typeOrder||[];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const imgSrc=(u,y,p)=>'img/'+y+'-'+(((SL[u]||{})[y]||{}).slug||'')+'-'+p+'.webp';
+const ti=t=>Math.max(0,TORD.indexOf(t));
+const TIP={'실험·제작':'가설을 세우고 직접 확인한 탐구','데이터 분석':'수치와 자료로 검증한 탐구',
+ '사회현상 탐구':'제도와 현상을 따져본 탐구','문헌·이론 고찰':'책과 이론을 파고든 탐구',
+ '비교·조사':'사례를 모아 견주어 본 탐구'};
+
+let curTab='rub';
+function tab(id,fp){curTab=id;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.body.dataset.tab=id;
+  if(!fp){history.pushState({tab:id},'');window.scrollTo({top:0});}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+let vlist=[],vidx=0,vP=false;
+const vw=document.getElementById('vw'),stage=document.getElementById('vwstage');
+function open_(list,i){if(!list||!list.length)return;
+  vlist=list;vidx=Math.max(0,i);vw.classList.add('on');document.body.style.overflow='hidden';
+  if(!vP){history.pushState({vw:1},'');vP=true;}draw();}
+function draw(){const {uni,year,page,tag}=vlist[vidx];
+  document.getElementById('vwuni').textContent=uni;
+  document.getElementById('vwpg').textContent=year+'학년도 · p.'+page+'  ·  '+(vidx+1)+'/'+vlist.length;
+  document.getElementById('vwprev').disabled=vidx===0;
+  document.getElementById('vwnext').disabled=vidx===vlist.length-1;
+  document.getElementById('vwtags').innerHTML=tag?'<span class="tag case">'+esc(String(tag).slice(0,56))+'</span>':'';
+  stage.innerHTML='';
+  const im=new Image();im.src=imgSrc(uni,year,page);im.alt=uni+' '+page+'면';
+  im.onclick=()=>im.classList.toggle('zoom');
+  im.onerror=()=>{stage.innerHTML='<div class="vwfail">지면을 불러오지 못했습니다.</div>';};
+  stage.appendChild(im);stage.scrollTop=0;stage.scrollLeft=0;
+  if(vidx+1<vlist.length){const n=vlist[vidx+1];new Image().src=imgSrc(n.uni,n.year,n.page);}}
+function closeV(fp){vw.classList.remove('on');document.body.style.overflow='';
+  if(vP&&!fp){vP=false;history.back();}else{vP=false;}}
+const step=d=>{const n=vidx+d;if(n>=0&&n<vlist.length){vidx=n;draw();}};
+document.getElementById('vwclose').onclick=()=>closeV(false);
+document.getElementById('vwprev').onclick=()=>step(-1);
+document.getElementById('vwnext').onclick=()=>step(1);
+vw.onclick=e=>{if(e.target===vw||e.target===stage)closeV(false);};
+document.addEventListener('keydown',e=>{if(!vw.classList.contains('on'))return;
+  if(e.key==='Escape')closeV(false);if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+let tx=0,ty=0;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!stage.querySelector('img.zoom'))step(dx>0?-1:1);},{passive:true});
+window.addEventListener('popstate',e=>{if(vw.classList.contains('on')){closeV(true);return;}
+  tab((e.state||{}).tab||'rub',true);});
+history.replaceState({tab:'rub'},'');
+
+/* 공통: 결 구성 막대 */
+function mixHTML(list){
+  const c={};list.forEach(r=>{c[r.type]=(c[r.type]||0)+1;});
+  const ks=TORD.filter(t=>c[t]).map(t=>[t,c[t]]);
+  if(!ks.length)return '';
+  const top=ks.slice().sort((a,b)=>b[1]-a[1])[0];
+  return '<div class="mix">'+ks.map(([t,n])=>'<span class="t'+ti(t)+'" style="flex:'+n+'" title="'+t+' '+n+'건">'+
+    (n/list.length>0.13?t+' '+n:'')+'</span>').join('')+'</div>'+
+    '<div class="mixlg">가장 두터운 결은 <b>'+top[0]+'</b>('+top[1]+'건, '+Math.round(top[1]/list.length*100)+'%) — '+
+    TIP[top[0]]+'입니다.</div>';
+}
+function rowHTML(r,i,showUni){
+  return '<button class="trow" data-i="'+i+'"><span class="tt">'+esc(r.topic)+'</span>'+
+    '<span class="badge t'+ti(r.type)+'">'+r.type+'</span>'+
+    (r.subj?'<span class="sj">'+r.subj+'</span>':'')+
+    (showUni?'<span class="un">'+esc(r.uni)+'</span>':'<span class="un">'+esc(r.dept||'')+'</span>')+
+    '<span class="p">p.'+r.page+'</span></button>';
+}
+
+/* ── 1. 학과별 ── */
+const WITHD=ROWS.filter(r=>r.dept);
+const KYES=DATA.kyeOrder.filter(k=>k);
+document.getElementById('kyeSel').innerHTML='<option value="">전체 계열</option>'+KYES.map(k=>
+  '<option>'+k+'</option>').join('');
+function deptList(k){const m={};WITHD.filter(r=>!k||r.kye===k).forEach(r=>{(m[r.dept]=m[r.dept]||[]).push(r);});
+  return Object.entries(m).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko'));}
+function fillDept(){const k=document.getElementById('kyeSel').value;
+  const ds=deptList(k);
+  document.getElementById('deptSel').innerHTML='<option value="">전체 학과</option>'+
+    ds.map(([d,v])=>'<option value="'+esc(d)+'">'+d+' ('+v.length+')</option>').join('');}
+let dShown=[];
+function drawDept(){
+  const q=document.getElementById('q').value.trim();
+  const k=document.getElementById('kyeSel').value, d=document.getElementById('deptSel').value;
+  ['kyeSel','deptSel'].forEach(id=>{const el=document.getElementById(id);el.classList.toggle('set',!!el.value);});
+  let base=WITHD.filter(r=>(!k||r.kye===k)&&(!q||r.topic.includes(q)||r.dept.includes(q)||(r.subj||'').includes(q)));
+  const ds=deptList(k).filter(([dd,v])=>base.some(r=>r.dept===dd));
+  const mine=d?ds.find(([dd])=>dd===d):ds[0];
+  document.getElementById('qcount').textContent=base.length+'건 / 학과 연결 '+WITHD.length+'건';
+  if(!mine){document.getElementById('deptview').innerHTML='<div class="empty">조건에 맞는 사례가 없습니다</div>';return;}
+  dShown=mine[1].filter(r=>base.includes(r));
+  let h='<div class="tcard"><div class="ch"><b>'+esc(mine[0])+'</b><span>'+dShown.length+'건 · '+
+    [...new Set(dShown.map(r=>r.uni))].join(', ')+'</span></div>'+
+    '<div style="padding:0 16px">'+mixHTML(dShown)+'</div>'+
+    dShown.map((r,i)=>rowHTML(r,i,true)).join('')+'</div>';
+  const others=ds.filter(([dd])=>dd!==mine[0]).slice(0,3);
+  if(others.length){
+    h+='<div class="tcard"><div class="ch"><b>같은 '+(k||mine[1][0].kye)+'계열 다른 학과</b>'+
+      '<span>결이 어떻게 갈리는지 견주어 보세요</span></div><div style="padding:12px 14px"><div class="cmp">'+
+      [[mine[0],dShown,true]].concat(others.map(([dd,v])=>[dd,v,false])).map(([dd,v,me])=>{
+        const c={};v.forEach(r=>{c[r.type]=(c[r.type]||0)+1;});
+        const ks=TORD.filter(t=>c[t]);
+        return '<div class="cc'+(me?' me':'')+'"><h5>'+esc(dd)+'<em>'+v.length+'건</em></h5>'+
+          '<div class="mini">'+ks.map(t=>'<span class="t'+ti(t)+'" style="flex:'+c[t]+'"></span>').join('')+'</div>'+
+          '<ul>'+v.slice(0,5).map(r=>'<li data-u="'+esc(r.uni)+'" data-y="'+r.year+'" data-p="'+r.page+
+            '" data-t="'+esc(r.topic)+'">'+esc(r.topic)+'</li>').join('')+'</ul></div>';}).join('')+
+      '</div></div></div>';
+  }
+  h+='<div class="tip"><b>상담 요령</b> — 학생의 탐구가 어느 결에 몰려 있는지 먼저 보세요. '+
+     '조사와 비교에만 머물러 있다면 다음 단계는 검증입니다. 자료를 모으는 데서 그치지 말고 직접 확인하거나 수치로 따져보게 하세요. '+
+     '반대로 실험만 많다면 그 결과가 어떤 의미인지 문헌으로 뒷받침하도록 이끌어 주세요.</div>';
+  document.getElementById('deptview').innerHTML=h;
+}
+document.getElementById('kyeSel').onchange=()=>{fillDept();drawDept();};
+document.getElementById('deptSel').onchange=drawDept;
+document.getElementById('q').oninput=drawDept;
+document.getElementById('qreset').onclick=()=>{document.getElementById('q').value='';
+  document.getElementById('kyeSel').value='';fillDept();document.getElementById('deptSel').value='';drawDept();};
+document.getElementById('deptview').addEventListener('click',e=>{
+  const b=e.target.closest('.trow');
+  if(b){open_(dShown.map(r=>({uni:r.uni,year:r.year,page:r.page,tag:r.topic})),+b.dataset.i);return;}
+  const li=e.target.closest('li[data-p]');
+  if(li)open_([{uni:li.dataset.u,year:li.dataset.y,page:+li.dataset.p,tag:li.dataset.t}],0);});
+fillDept();drawDept();
+
+/* ── 2. 대학별 ── */
+const UORD=DATA.uniOrder||[];
+let curU=UORD[0];
+document.getElementById('unichips').innerHTML=UORD.map(u=>
+  '<button class="chip" data-u="'+esc(u)+'" aria-pressed="'+(u===curU)+'">'+esc(u)+
+  '<span class="yrs"> '+ROWS.filter(r=>r.uni===u).length+'</span></button>').join('');
+document.getElementById('unichips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+  curU=b.dataset.u;document.querySelectorAll('#unichips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  drawUni();document.getElementById('uniview').scrollIntoView({block:'start',behavior:'smooth'});};
+let uShown=[];
+function drawUni(){
+  uShown=ROWS.filter(r=>r.uni===curU).sort((a,b)=>(a.dept||'힣').localeCompare(b.dept||'힣','ko')||a.page-b.page);
+  const yrs=[...new Set(uShown.map(r=>r.year))].sort().reverse();
+  const byd={};uShown.forEach(r=>{const d=r.dept||'학과 미표기';(byd[d]=byd[d]||[]).push(r);});
+  const ds=Object.entries(byd).sort((a,b)=>b[1].length-a[1].length);
+  let h='<div class="hd2"><b>'+esc(curU)+'</b><span>'+yrs.join(' · ')+'학년도 · 탐구 사례 '+uShown.length+'건 · 학과 '+
+    ds.filter(([d])=>d!=='학과 미표기').length+'개</span></div>'+mixHTML(uShown);
+  h+=ds.map(([d,v])=>'<div class="tcard"><div class="ch"><b>'+esc(d)+'</b><span>'+v.length+'건</span></div>'+
+    v.map(r=>rowHTML(r,uShown.indexOf(r),false)).join('')+'</div>').join('');
+  document.getElementById('uniview').innerHTML=h;
+}
+document.getElementById('uniview').addEventListener('click',e=>{
+  const b=e.target.closest('.trow');if(!b)return;
+  open_(uShown.map(r=>({uni:r.uni,year:r.year,page:r.page,tag:r.topic})),+b.dataset.i);});
+drawUni();
+</script>
+</body>
+</html>
